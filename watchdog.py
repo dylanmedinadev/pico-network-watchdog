@@ -4,7 +4,7 @@ from machine import Pin
 
 wlan = network.WLAN(network.STA_IF)
 wlan.active(True)
-wlan.connect("YOUR_WIFI_NAME", "YOUR_PASSWORD")
+wlan.connect("YOUR_WIFI_PASSWORD", "YOUR_PASSWORD")
 while not wlan.isconnected():
     sleep(1)
 
@@ -28,11 +28,19 @@ def is_online(ip):
 from time import localtime
 
 last = {}
+misses = {}
 
 while True:
-    down = False
     for name, ip in devices.items():
-        online = is_online(ip)
+        if is_online(ip):
+            misses[name] = 0
+        else:
+            misses[name] = misses.get(name, 0) + 1
+
+        if 0 < misses[name] < 3:
+            continue  # not sure yet
+
+        online = misses[name] == 0
         if online != last.get(name):
             t = localtime()
             entry = "{:02d}:{:02d} {} {}".format(t[3], t[4], name, "ONLINE" if online else "OFFLINE")
@@ -40,7 +48,6 @@ while True:
             with open("watchdog.txt", "a") as f:
                 f.write(entry + "\n")
             last[name] = online
-        if not online:
-            down = True
-    led.value(down)
+
+    led.value(False in last.values())
     sleep(10)
