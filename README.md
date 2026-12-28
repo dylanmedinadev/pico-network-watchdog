@@ -7,6 +7,7 @@ A MicroPython monitor that checks whether devices on my home network are reachab
 - Lights the onboard LED when a device is unreachable
 - Logs status changes with timestamps to watchdog.txt
 - Marks a device offline only after 3 missed checks
+- Web dashboard showing device status and recent events
 
 ## How to run
 1. Open watchdog.py in Thonny.
@@ -19,6 +20,7 @@ A MicroPython monitor that checks whether devices on my home network are reachab
 - Built an LED alert and timestamped logging of status changes
 - Tested detection by disconnecting my phone from Wi-Fi
 - Reduced false alarms by requiring repeated failed checks
+- Built a web dashboard served from the Pico to monitor devices from my phone
 
 ## Limitations
 Sleeping or firewalled devices may show as offline even when they're on.
