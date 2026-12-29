@@ -1,16 +1,17 @@
 import network, socket
+import secrets
 from time import sleep, localtime, ticks_ms, ticks_diff
 from machine import Pin
 
 wlan = network.WLAN(network.STA_IF)
 wlan.active(True)
-wlan.connect("YOUR_WIFI_NAME", "YOUR_PASSWORD")
+wlan.connect(secrets.WIFI_NAME, secrets.WIFI_PASSWORD)
 while not wlan.isconnected():
     sleep(1)
 
 router = wlan.ipconfig("gw4")
 led = Pin("LED", Pin.OUT)
-devices = {"Router": router, "Phone": "PHONE_IP"}
+devices = {"Router": router, "Phone": secrets.PHONE_IP}
 last, misses, events = {}, {}, []
 
 def is_online(ip):
