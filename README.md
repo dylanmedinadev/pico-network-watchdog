@@ -11,7 +11,7 @@ A MicroPython monitor that checks whether devices on my home network are reachab
 
 ## How to run
 1. Open watchdog.py in Thonny.
-2. Add your Wi-Fi details and device IPs.
+2. Save a secrets.py file on the Pico containing WIFI_NAME, WIFI_PASSWORD and PHONE_IP.
 3. Click Run.
 
 ## Skills demonstrated
